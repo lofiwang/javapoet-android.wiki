@@ -38,7 +38,7 @@ JavaFile javaFile = JavaFile.builder("com.example.helloworld", helloWorld)
 javaFile.writeTo(System.out);
 ```
 
-定义 main 方法，我们创建了一个 `MethodSpec` “main”并设置了修饰符，返回类型，参数，方法体。我们把 main 方法加到 `HelloWorld` 类里，然后把类写入到 `HelloWorld.java` 文件。
+定义 main 方法，我们创建了一个 `MethodSpec` "main"并设置了修饰符，返回类型，参数，方法体。我们把 main 方法加到 `HelloWorld` 类里，然后把类写入到 `HelloWorld.java` 文件。
 
 In this case we write the file to `System.out`, but we could also get it as a string
 (`JavaFile.toString()`) or write it to the file system (`JavaFile.writeTo()`).

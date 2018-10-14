@@ -45,7 +45,7 @@ javaFile.writeTo(System.out);
 [Javadoc][javadoc] 记录了完整的 JavaPoet API，这些API我们接下来进行探讨。
 
 ### 编码 & 控制流程
-大多数JavaPoet API使用清晰稳定不变的Java对象，而且使用了builder模式，方法链式调用和可变参数等便捷编码方式。
+大多数JavaPoet API只是简单创建临时Java对象，而且使用了builder模式，方法链式调用和可变参数等便捷编码方式。
 JavaPoet 用 `TypeSpec` 表示类和接口, `FieldSpec` 表示字段, `MethodSpec` 表示方法（注：构造方法也是方法）, `ParameterSpec` 表示参数， `AnnotationSpec` 表示注解。
 
 使用字串来表示代码块，表示方法体和函数体。

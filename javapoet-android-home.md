@@ -17,7 +17,7 @@ public final class HelloWorld {
 }
 ```
 
-这是用JavaPoet生成HelloWorld类的代码：
+这是用JavaPoet生成 ‘HelloWorld’ 类的代码：
 
 ```java
 MethodSpec main = MethodSpec.methodBuilder("main")
@@ -38,9 +38,7 @@ JavaFile javaFile = JavaFile.builder("com.example.helloworld", helloWorld)
 javaFile.writeTo(System.out);
 ```
 
-To declare the main method, we've created a `MethodSpec` "main" configured with modifiers, return
-type, parameters and code statements. We add the main method to a `HelloWorld` class, and then add
-that to a `HelloWorld.java` file.
+定义 main 方法，我们创建了一个 ‘MethodSpec’ ”main”并设置了修饰符，返回类型，参数，方法体。我们把 main 方法加到 ‘HelloWorld' 类里，然后把类写入到 ‘HelloWorld.java’ 文件。
 
 In this case we write the file to `System.out`, but we could also get it as a string
 (`JavaFile.toString()`) or write it to the file system (`JavaFile.writeTo()`).

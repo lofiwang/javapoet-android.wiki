@@ -71,10 +71,6 @@ void main() {
 }
 ```
 
-The manual semicolons, line wrapping, and indentation are tedious and so JavaPoet offers APIs to
-make it easier. There's `addStatement()` which takes care of semicolons and newline, and
-`beginControlFlow()` + `endControlFlow()` which are used together for braces, newlines, and
-indentation:
 手工输入分号，换行和缩进非常繁琐，所以JavaPoet API提供了更简单的方式。`addStatement()`提供分号和换行，`beginControlFlow()` + `endControlFlow()`成对使用提供开始结束括弧，换行和缩进。
 
 ```java
@@ -86,7 +82,7 @@ MethodSpec main = MethodSpec.methodBuilder("main")
     .build();
 ```
 
-这个例子没有什么用，因为for循环里都是常量写死了范围。请看下面的例子，循环范围可变且可操作循环变量：
+这个例子没有什么用，因为for循环里都是常量写死了范围。请看下面的例子，循环范围可变且可操作：
 
 ```java
 private MethodSpec computeRange(String name, int from, int to, String op) {

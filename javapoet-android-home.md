@@ -46,12 +46,9 @@ javaFile.writeTo(System.out);
 
 ### 编码 & 控制流程
 大多数JavaPoet API使用清晰稳定不变的Java对象，而且使用了builder模式，方法链式调用和可变参数等便捷编码方式。
-JavaPoet offers models for classes & interfaces (`TypeSpec`),
-fields (`FieldSpec`), methods & constructors (`MethodSpec`), parameters (`ParameterSpec`) and
-annotations (`AnnotationSpec`).
+JavaPoet 用 `TypeSpec` 表示类和接口, `FieldSpec` 表示字段, `MethodSpec` 表示方法（注：构造方法也是方法）, `ParameterSpec` 表示参数， `AnnotationSpec` 表示注解。
 
-But the _body_ of methods and constructors is not modeled. There's no expression class, no
-statement class or syntax tree nodes. Instead, JavaPoet uses strings for code blocks:
+使用字串来表示代码块，表示方法体和函数体。
 
 ```java
 MethodSpec main = MethodSpec.methodBuilder("main")
@@ -63,7 +60,7 @@ MethodSpec main = MethodSpec.methodBuilder("main")
     .build();
 ```
 
-Which generates this:
+生成代码如下:
 
 ```java
 void main() {

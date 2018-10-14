@@ -40,8 +40,7 @@ javaFile.writeTo(System.out);
 
 定义 main 方法，我们创建了一个 `MethodSpec` "main"并设置了修饰符，返回类型，参数，方法体。我们把 main 方法加到 `HelloWorld` 类里，然后把类写入到 `HelloWorld.java` 文件。
 
-In this case we write the file to `System.out`, but we could also get it as a string
-(`JavaFile.toString()`) or write it to the file system (`JavaFile.writeTo()`).
+在这个例子里，我们把文件写入到`System.out`,但是我们也能获取文件内容(`JavaFile.toString()`)或者把文件写入到文件系统(`JavaFile.writeTo()`)。
 
 The [Javadoc][javadoc] catalogs the complete JavaPoet API, which we explore below.
 

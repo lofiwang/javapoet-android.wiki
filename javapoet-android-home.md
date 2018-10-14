@@ -1,7 +1,7 @@
 javapoet-android 基于 [square javapoet](https://github.com/square/javapoet)
 ========
 
-'JavaPoet' 是一个使用Java API生成 '.java' 源文件的库，在使用注解处理器或者操作元数据文件时（比如：数据库模式，协议格式），动态生成源文件非常有用。通过生成代码，你不用写模板代码也能保证元数据的唯一来源。
+'JavaPoet' 是一个使用Java API生成 '.java' 源文件的库，在使用注解处理器或者操作元数据文件时（数据库模式，协议格式等），动态生成源文件非常有用。通过生成代码，你不用写模板代码也能保证元数据的唯一来源。
 
 ### 例如：
 
@@ -38,14 +38,13 @@ JavaFile javaFile = JavaFile.builder("com.example.helloworld", helloWorld)
 javaFile.writeTo(System.out);
 ```
 
-定义 main 方法，我们创建了一个 `MethodSpec` "main"并设置了修饰符，返回类型，参数，方法体。我们把 main 方法加到 `HelloWorld` 类里，然后把类写入到 `HelloWorld.java` 文件。
+首先创建 `MethodSpec`， 定义main方法，并设置修饰符，返回类型，参数，方法体。然后把 main 方法添加到 `HelloWorld` 类里并写入到 `HelloWorld.java` 文件。
 
-在这个例子里，我们把文件写入到`System.out`,但是我们也能获取文件内容(`JavaFile.toString()`)或者把文件写入到文件系统(`JavaFile.writeTo()`)。
+在这个例子里，我们把文件写到`System.out`,但是我们也能获取文件内容(`JavaFile.toString()`)或者把文件写入到文件系统(`JavaFile.writeTo()`)。
 
-The [Javadoc][javadoc] catalogs the complete JavaPoet API, which we explore below.
+[Javadoc][javadoc] 记录了完整的 JavaPoet API，这些API我们接下来进行探讨。
 
-### Code & Control Flow
-
+### 编码 & 控制流程
 Most of JavaPoet's API uses plain old immutable Java objects. There's also builders, method chaining
 and varargs to make the API friendly. JavaPoet offers models for classes & interfaces (`TypeSpec`),
 fields (`FieldSpec`), methods & constructors (`MethodSpec`), parameters (`ParameterSpec`) and

@@ -1,4 +1,4 @@
-javapoet-android base [square javapoet](https://github.com/square/javapoet)
+javapoet-android 基于 [square javapoet](https://github.com/square/javapoet)
 ========
 
 'JavaPoet' 是一个使用Java API生成 '.java' 源文件的库

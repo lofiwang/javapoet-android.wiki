@@ -1,12 +1,11 @@
 javapoet-android 基于 [square javapoet](https://github.com/square/javapoet)
 ========
 
-'JavaPoet' 是一个使用Java API生成 '.java' 源文件的库
-在使用注解处理器或者操作元数据文件时（比如：数据库模式，协议格式），动态生成源文件非常有用。通过生成代码，你不用写模板代码也能保证元数据的唯一来源。
+'JavaPoet' 是一个使用Java API生成 '.java' 源文件的库，在使用注解处理器或者操作元数据文件时（比如：数据库模式，协议格式），动态生成源文件非常有用。通过生成代码，你不用写模板代码也能保证元数据的唯一来源。
 
-### Example
+### 例如：
 
-Here's a (boring) `HelloWorld` class:
+这是个 `HelloWorld` 类：
 
 ```java
 package com.example.helloworld;
@@ -18,7 +17,7 @@ public final class HelloWorld {
 }
 ```
 
-And this is the (exciting) code to generate it with JavaPoet:
+这是用JavaPoet生成HelloWorld类的代码：
 
 ```java
 MethodSpec main = MethodSpec.methodBuilder("main")

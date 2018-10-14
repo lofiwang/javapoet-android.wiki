@@ -75,6 +75,7 @@ The manual semicolons, line wrapping, and indentation are tedious and so JavaPoe
 make it easier. There's `addStatement()` which takes care of semicolons and newline, and
 `beginControlFlow()` + `endControlFlow()` which are used together for braces, newlines, and
 indentation:
+手工输入分号，换行和缩进非常繁琐，所以JavaPoet API提供了更简单的方式。`addStatement()`提供分号和换行，`beginControlFlow()` + `endControlFlow()`成对使用提供开始结束括弧，换行和缩进。
 
 ```java
 MethodSpec main = MethodSpec.methodBuilder("main")
@@ -85,8 +86,7 @@ MethodSpec main = MethodSpec.methodBuilder("main")
     .build();
 ```
 
-This example is lame because the generated code is constant! Suppose instead of just adding 0 to 10,
-we want to make the operation and range configurable. Here's a method that generates a method:
+这个例子没有什么用，因为for循环里都是常量写死了范围。请看下面的例子，循环范围可变且可操作循环变量：
 
 ```java
 private MethodSpec computeRange(String name, int from, int to, String op) {
@@ -101,7 +101,7 @@ private MethodSpec computeRange(String name, int from, int to, String op) {
 }
 ```
 
-And here's what we get when we call `computeRange("multiply10to20", 10, 20, "*")`:
+调用以上JavaPoet方法`computeRange("multiply10to20", 10, 20, "*")`，生成如下代码:
 
 ```java
 int multiply10to20() {
@@ -113,8 +113,7 @@ int multiply10to20() {
 }
 ```
 
-Methods generating methods! And since JavaPoet generates source instead of bytecode, you can
-read through it to make sure it's right.
+JavaPoet生成可阅读的源代码而非字节码，所以你可以校对是否正确。
 
 
 ### $L for Literals

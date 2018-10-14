@@ -112,12 +112,9 @@ int multiply10to20() {
 JavaPoet生成可阅读的源代码而非字节码，所以你可以校对是否正确。
 
 
-### $L for Literals
+### $L 用于字面量（Literals）
 
-The string-concatenation in calls to `beginControlFlow()` and `addStatement` is distracting. Too
-many operators. To address this, JavaPoet offers a syntax inspired-by but incompatible-with
-[`String.format()`][formatter]. It accepts **`$L`** to emit a **literal** value in the output. This
-works just like `Formatter`'s `%s`:
+JavaPoet 提供的独有的语法， `$L`表示取变量值的字面量（简单理解是变量的值直接替换到$L的位置）:
 
 ```java
 private MethodSpec computeRange(String name, int from, int to, String op) {

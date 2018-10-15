@@ -209,9 +209,7 @@ public final class HelloWorld {
 }
 ```
 
-We passed `Date.class` to reference a class that just-so-happens to be available when we're
-generating code. This doesn't need to be the case. Here's a similar example, but this one
-references a class that doesn't exist (yet):
+上个例子的`Date.class`是已经存在的，那么如果我们需要关联一个当前环境不存在类如何做？看下面：
 
 ```java
 ClassName hoverboard = ClassName.get("com.mattel", "Hoverboard");
@@ -222,7 +220,7 @@ MethodSpec today = MethodSpec.methodBuilder("tomorrow")
     .build();
 ```
 
-And that not-yet-existent class is imported as well:
+这个类还不存在但是依然会导入：
 
 ```java
 package com.example.helloworld;
@@ -236,7 +234,7 @@ public final class HelloWorld {
 }
 ```
 
-The `ClassName` type is very important, and you'll need it frequently when you're using JavaPoet.
+`ClassName`非常重要，在使用JavaPoet的时候会经常用到。
 It can identify any _declared_ class. Declared types are just the beginning of Java's rich type
 system: we also have arrays, parameterized types, wildcard types, and type variables. JavaPoet has
 classes for building each of these:

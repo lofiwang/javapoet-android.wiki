@@ -131,7 +131,7 @@ private MethodSpec computeRange(String name, int from, int to, String op) {
 
 ### $S 用于字符串
 
-`$L`表示取变量字面量值加双引号后替换之，如下:
+`$S`表示取变量字面量值加双引号后替换之，如下:
 
 ```java
 public static void main(String[] args) throws Exception {

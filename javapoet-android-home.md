@@ -235,9 +235,7 @@ public final class HelloWorld {
 ```
 
 `ClassName`非常重要，在使用JavaPoet的时候会经常用到。
-It can identify any _declared_ class. Declared types are just the beginning of Java's rich type
-system: we also have arrays, parameterized types, wildcard types, and type variables. JavaPoet has
-classes for building each of these:
+JavaPoet可以表示任何_.class_类型外，还可以表示数组，参数类型，通配符类型，类型变量，如下：
 
 ```java
 ClassName hoverboard = ClassName.get("com.mattel", "Hoverboard");
@@ -255,7 +253,7 @@ MethodSpec beyond = MethodSpec.methodBuilder("beyond")
     .build();
 ```
 
-JavaPoet will decompose each type and import its components where possible.
+JavaPoet将会分解每个类型，且尽可能导入所有需要的类型。
 
 ```java
 package com.example.helloworld;
@@ -275,10 +273,9 @@ public final class HelloWorld {
 }
 ```
 
-#### Import static
+#### 导入静态类型（Import static）
 
-JavaPoet supports `import static`. It does it via explicitly collecting type member names. Let's
-enhance the previous example with some static sugar:
+JavaPoet 支持 `import static`. 通过明确的指定类型名，静态导入的方式修改上面的代码如下:
 
 ```java
 ...

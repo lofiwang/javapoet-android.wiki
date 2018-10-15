@@ -114,7 +114,7 @@ JavaPoet生成可阅读的源代码而非字节码，所以你可以校对是否
 
 ### $L 用于字面量（Literals）
 
-JavaPoet 提供的独有的语法， `$L`表示取变量值的字面量（字面量概念google之）:
+JavaPoet 提供的独有的语法， `$L`表示取变量字面量值替换之（字面量概念google之）:
 
 ```java
 private MethodSpec computeRange(String name, int from, int to, String op) {
@@ -129,14 +129,9 @@ private MethodSpec computeRange(String name, int from, int to, String op) {
 }
 ```
 
-Literals are emitted directly to the output code with no escaping. Arguments for literals may be
-strings, primitives, and a few JavaPoet types described below.
+### $S 用于字符串
 
-### $S for Strings
-
-When emitting code that includes string literals, we can use **`$S`** to emit a **string**, complete
-with wrapping quotation marks and escaping. Here's a program that emits 3 methods, each of which
-returns its own name:
+`$L`表示取变量字面量值加双引号后替换之，如下:
 
 ```java
 public static void main(String[] args) throws Exception {
@@ -161,7 +156,7 @@ private static MethodSpec whatsMyName(String name) {
 }
 ```
 
-In this case, using `$S` gives us quotation marks:
+在这个例子里，使用`$S`会自动加上引号：
 
 ```java
 public final class HelloWorld {
@@ -179,11 +174,9 @@ public final class HelloWorld {
 }
 ```
 
-### $T for Types
+### $T 用于类型
 
-We Java programmers love our types: they make our code easier to understand. And JavaPoet is on
-board. It has rich built-in support for types, including automatic generation of `import`
-statements. Just use **`$T`** to reference **types**:
+如何在生成代码时自动去`import`类型，仅仅需要使用`$T`来关联类型：
 
 ```java
 MethodSpec today = MethodSpec.methodBuilder("today")
@@ -202,7 +195,7 @@ JavaFile javaFile = JavaFile.builder("com.example.helloworld", helloWorld)
 javaFile.writeTo(System.out);
 ```
 
-That generates the following `.java` file, complete with the necessary `import`:
+看如下代码，`.java`文件里自动加入了需要导入的`Data`类：
 
 ```java
 package com.example.helloworld;

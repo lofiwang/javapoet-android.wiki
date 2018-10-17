@@ -479,7 +479,7 @@ void welcomeOverlords(final String android, final String robot) {
 
 ### 属性
 
-Like parameters, fields can be created either with builders or by using convenient helper methods:
+想创建参数一样，可以使用builder，也可以直接添加属性：
 
 ```java
 FieldSpec android = FieldSpec.builder(String.class, "android")
@@ -493,7 +493,7 @@ TypeSpec helloWorld = TypeSpec.classBuilder("HelloWorld")
     .build();
 ```
 
-Which generates:
+生成代码如下：
 
 ```java
 public class HelloWorld {
@@ -503,9 +503,7 @@ public class HelloWorld {
 }
 ```
 
-The extended `Builder` form is necessary when a field has Javadoc, annotations, or a field
-initializer. Field initializers use the same [`String.format()`][formatter]-like syntax as the code
-blocks above:
+`Builder`方式创建属性也是非常必要的，比如属性有Java文档，注解，属性初始化。
 
 ```java
 FieldSpec android = FieldSpec.builder(String.class, "android")
@@ -514,17 +512,15 @@ FieldSpec android = FieldSpec.builder(String.class, "android")
     .build();
 ```
 
-Which generates:
+生成代码如下：
 
 ```java
 private final String android = "Lollipop v." + 5.0;
 ```
 
-### Interfaces
+### 接口
 
-JavaPoet has no trouble with interfaces. Note that interface methods must always be `PUBLIC
-ABSTRACT` and interface fields must always be `PUBLIC STATIC FINAL`. These modifiers are necessary
-when defining the interface:
+JavaPoet 处理接口没有问题，我们知道接口方法必须是`PUBLIC ABSTRACT`，接口属性必须是`PUBLIC STATIC FINAL`。
 
 ```java
 TypeSpec helloWorld = TypeSpec.interfaceBuilder("HelloWorld")
@@ -539,8 +535,7 @@ TypeSpec helloWorld = TypeSpec.interfaceBuilder("HelloWorld")
     .build();
 ```
 
-But these modifiers are omitted when the code is generated. These are the defaults so we don't need
-to include them for `javac`'s benefit!
+但是在生成代码时这些修饰符都会被省略，因为这些修饰符接口默认就包含。
 
 ```java
 public interface HelloWorld {
@@ -550,9 +545,9 @@ public interface HelloWorld {
 }
 ```
 
-### Enums
+### 枚举
 
-Use `enumBuilder` to create the enum type, and `addEnumConstant()` for each value:
+使用`enumBuilder`创建一个枚举类型，`addEnumConstant()`添加值：
 
 ```java
 TypeSpec helloWorld = TypeSpec.enumBuilder("Roshambo")
@@ -563,7 +558,7 @@ TypeSpec helloWorld = TypeSpec.enumBuilder("Roshambo")
     .build();
 ```
 
-To generate this:
+生成代码如下：
 
 ```java
 public enum Roshambo {
@@ -575,8 +570,7 @@ public enum Roshambo {
 }
 ```
 
-Fancy enums are supported, where the enum values override methods or call a superclass constructor.
-Here's a comprehensive example:
+支持更负责的枚举，枚举值重写方法或调用父类构造函数：
 
 ```java
 TypeSpec helloWorld = TypeSpec.enumBuilder("Roshambo")
@@ -601,7 +595,7 @@ TypeSpec helloWorld = TypeSpec.enumBuilder("Roshambo")
     .build();
 ```
 
-Which generates this:
+生成代码如下：
 
 ```java
 public enum Roshambo {
@@ -624,10 +618,9 @@ public enum Roshambo {
 }
 ```
 
-### Anonymous Inner Classes
+### 匿名内部类
 
-In the enum code, we used `TypeSpec.anonymousInnerClass()`. Anonymous inner classes can also be used in
-code blocks. They are values that can be referenced with `$L`:
+在枚举代码中我们使用了`TypeSpec.anonymousInnerClass()`。匿名内部类也能用在代码块。匿名内部类可以使用`$L`来关联：
 
 ```java
 TypeSpec comparator = TypeSpec.anonymousClassBuilder("")
@@ -650,7 +643,7 @@ TypeSpec helloWorld = TypeSpec.classBuilder("HelloWorld")
     .build();
 ```
 
-This generates a method that contains a class that contains a method:
+生成代码如下：
 
 ```java
 void sortByLength(List<String> strings) {
@@ -662,16 +655,12 @@ void sortByLength(List<String> strings) {
   });
 }
 ```
-
-One particularly tricky part of defining anonymous inner classes is the arguments to the superclass
-constructor. In the above code we're passing the empty string for no arguments:
-`TypeSpec.anonymousClassBuilder("")`. To pass different parameters use JavaPoet's code block
-syntax with commas to separate arguments.
+匿名内部类比较棘手的部分是传递参数给父类构造函数。以上例子都传递了空的字符串表示没有参数：`TypeSpec.anonymousClassBuilder("")`。使用JavaPoet的代码块语法传递不同的参数，以逗号隔开。
 
 
-### Annotations
+### 注解
 
-Simple annotations are easy:
+添加注解非常简单：
 
 ```java
 MethodSpec toString = MethodSpec.methodBuilder("toString")
@@ -682,7 +671,7 @@ MethodSpec toString = MethodSpec.methodBuilder("toString")
     .build();
 ```
 
-Which generates this method with an `@Override` annotation:
+生成一个带`@Override`注解的方法：
 
 ```java
   @Override
@@ -691,7 +680,7 @@ Which generates this method with an `@Override` annotation:
   }
 ```
 
-Use `AnnotationSpec.builder()` to set properties on annotations:
+使用`AnnotationSpec.builder()`给注解设置属性：
 
 ```java
 MethodSpec logRecord = MethodSpec.methodBuilder("recordEvent")
@@ -705,7 +694,7 @@ MethodSpec logRecord = MethodSpec.methodBuilder("recordEvent")
     .build();
 ```
 
-Which generates this annotation with `accept` and `userAgent` properties:
+生成代码如下：
 
 ```java
 @Headers(

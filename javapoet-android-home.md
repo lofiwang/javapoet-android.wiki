@@ -302,8 +302,7 @@ JavaFile.builder("com.example.helloworld", hello)
     .build();
 ```
 
-JavaPoet will first add your `import static` block to the file as configured, match and mangle
-all calls accordingly and also import all other types as needed.
+JavaPoet首先会添加`import static`，然后再添加其它需要的类型。
 
 ```java
 package com.example.helloworld;
@@ -328,10 +327,9 @@ class HelloWorld {
 }
 ```
 
-### $N for Names
+### $N 用于名称
 
-Generated code is often self-referential. Use **`$N`** to refer to another generated declaration by
-its name. Here's a method that calls another:
+生成的代码一般都会相互关联。使用**`$N`**来关联其它声明。如下生成两个方法，其一调用另一个方法：
 
 ```java
 public String byteToHex(int b) {
@@ -346,8 +344,7 @@ public char hexDigit(int i) {
 }
 ```
 
-When generating the code above, we pass the `hexDigit()` method as an argument to the `byteToHex()`
-method using `$N`:
+当我们生成上面的代码时，传递`hexDigit`方法来替换`$N`。
 
 ```java
 MethodSpec hexDigit = MethodSpec.methodBuilder("hexDigit")
@@ -366,34 +363,29 @@ MethodSpec byteToHex = MethodSpec.methodBuilder("byteToHex")
     .build();
 ```
 
-### Code block format strings
+### 代码块格式化字符串
 
-Code blocks may specify the values for their placeholders in a few ways. Only one style may be used
-for each operation on a code block.
+代码块有多种方式为占位符指定值。
 
-#### Relative Arguments
+#### 相对参数
 
-Pass an argument value for each placeholder in the format string to `CodeBlock.add()`. In each
-example, we generate code to say "I ate 3 tacos"
+给每个占位符传递一个参数，个数和顺序一一对应。在每个例子中，我们生成的代码将输出为"I ate 3 tacos"：
 
 ```java
 CodeBlock.builder().add("I ate $L $L", 3, "tacos")
 ```
 
-#### Positional Arguments
+#### 指定位置的参数
 
-Place an integer index (1-based) before the placeholder in the format string to specify which
- argument to use.
+如下在占位符前加入整数值来指定使用哪个参数，整数值从1开始。
 
 ```java
 CodeBlock.builder().add("I ate $2L $1L", "tacos", 3)
 ```
 
-#### Named Arguments
+#### 指定名字的参数
 
-Use the syntax `$argumentName:X` where `X` is the format character and call `CodeBlock.addNamed()`
-with a map containing all argument keys in the format string. Argument names use characters in
-`a-z`, `A-Z`, `0-9`, and `_`, and must start with a lowercase character.
+使用语法`$argumentName:X`来指定参数名字，`X`是格式化字符，`argumentName`是关联到一个 map 里的。参数名使用字符`a-z`, `A-Z`, `0-9`, and `_`，且必须以小写字符开头。
 
 ```java
 Map<String, Object> map = new LinkedHashMap<>();
@@ -402,10 +394,9 @@ map.put("count", 3);
 CodeBlock.builder().addNamed("I ate $count:L $food:L", map)
 ```
 
-### Methods
+### 方法
 
-All of the above methods have a code body. Use `Modifiers.ABSTRACT` to get a method without any
-body. This is only legal if the enclosing class is either abstract or an interface.
+上面所有的方法都有方法体。可以使用 `Modifiers.ABSTRACT`让方法没有方法体，但是只有在封装类是抽象类或接口。
 
 ```java
 MethodSpec flux = MethodSpec.methodBuilder("flux")
@@ -418,7 +409,7 @@ TypeSpec helloWorld = TypeSpec.classBuilder("HelloWorld")
     .build();
 ```
 
-Which generates this:
+生成代码如下:
 
 ```java
 public abstract class HelloWorld {

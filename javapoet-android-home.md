@@ -704,8 +704,7 @@ MethodSpec logRecord = MethodSpec.methodBuilder("recordEvent")
 LogReceipt recordEvent(LogRecord logRecord);
 ```
 
-When you get fancy, annotation values can be annotations themselves. Use `$L` for embedded
-annotations:
+更复杂的情况，注解嵌套，`$L`用于嵌套的注解：
 
 ```java
 MethodSpec logRecord = MethodSpec.methodBuilder("recordEvent")
@@ -725,7 +724,7 @@ MethodSpec logRecord = MethodSpec.methodBuilder("recordEvent")
     .build();
 ```
 
-Which generates this:
+生成代码如下：
 
 ```java
 @HeaderList({
@@ -735,12 +734,11 @@ Which generates this:
 LogReceipt recordEvent(LogRecord logRecord);
 ```
 
-Note that you can call `addMember()` multiple times with the same property name to populate a list
-of values for that property.
+你可以多次调用`addMember()`，传递相同的属性名来填充一个属性值列表。
 
-### Javadoc
+### Java文档
 
-Fields, methods and types can be documented with Javadoc:
+属性，方法和类型能使用Javadoc文档化：
 
 ```java
 MethodSpec dismiss = MethodSpec.methodBuilder("dismiss")
@@ -755,7 +753,7 @@ MethodSpec dismiss = MethodSpec.methodBuilder("dismiss")
     .build();
 ```
 
-Which generates this:
+生成代码如下：
 
 ```java
   /**
@@ -769,12 +767,12 @@ Which generates this:
   void dismiss(Message message);
 ```
 
-Use `$T` when referencing types in Javadoc to get automatic imports.
+Java文档里使用`$T`关联类型可以自动导入。
 
-Download
+下载
 --------
 
-Download [the latest .jar][dl] or depend via Maven:
+下载[the latest .jar][dl] 或者通过Maven依赖:
 ```xml
 <dependency>
   <groupId>com.squareup</groupId>
@@ -782,12 +780,12 @@ Download [the latest .jar][dl] or depend via Maven:
   <version>1.11.1</version>
 </dependency>
 ```
-or Gradle:
+或者 Gradle:
 ```groovy
 compile 'com.squareup:javapoet:1.11.1'
 ```
 
-Snapshots of the development version are available in [Sonatype's `snapshots` repository][snap].
+开发版本快照 [Sonatype's `snapshots` repository][snap].
 
 
 

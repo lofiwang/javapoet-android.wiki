@@ -417,17 +417,13 @@ public abstract class HelloWorld {
 }
 ```
 
-The other modifiers work where permitted. Note that when specifying modifiers, JavaPoet uses
-[`javax.lang.model.element.Modifier`][modifier], a class that is not available on Android. This
-limitation applies to code-generating-code only; the output code runs everywhere: JVMs, Android,
-and GWT.
+JavaPoet 使用[`javax.lang.model.element.Modifier`][modifier]指定修饰符，但是这个类在Android上是不可用的。使用JavaPoet一般是创建Jar包，这样就可以正常使用`javax.lang.model.element.Modifier`类，生成的代码是可以在任何地方运行的：JVMs，Android和GWT。
 
-Methods also have parameters, exceptions, varargs, Javadoc, annotations, type variables, and a
-return type. All of these are configured with `MethodSpec.Builder`.
+方法也有参数，异常，可变参数，Java文档，注解，类型变量和返回类型，所有这些都在`MethodSpec.Builder`里配置。
 
-### Constructors
+### 构造器
 
-`MethodSpec` is a slight misnomer; it can also be used for constructors:
+`MethodSpec` 也能用于创建构造函数：
 
 ```java
 MethodSpec flux = MethodSpec.constructorBuilder()
@@ -443,7 +439,7 @@ TypeSpec helloWorld = TypeSpec.classBuilder("HelloWorld")
     .build();
 ```
 
-Which generates this:
+生成代码如下：
 
 ```java
 public class HelloWorld {
@@ -455,13 +451,11 @@ public class HelloWorld {
 }
 ```
 
-For the most part, constructors work just like methods. When emitting code, JavaPoet will place
-constructors before methods in the output file.
+生成源文件时，JavaPoet 会把构造函数放在普通方法之前输出到文件。
 
-### Parameters
+### 参数
 
-Declare parameters on methods and constructors with either `ParameterSpec.builder()` or
-`MethodSpec`'s convenient `addParameter()` API:
+在方法或构造函数上声明参数时，可以使用`ParameterSpec.builder()`或`MethodSpec`的API`addParameter()`：
 
 ```java
 ParameterSpec android = ParameterSpec.builder(String.class, "android")
@@ -474,17 +468,16 @@ MethodSpec welcomeOverlords = MethodSpec.methodBuilder("welcomeOverlords")
     .build();
 ```
 
-Though the code above to generate `android` and `robot` parameters is different, the output is the
-same:
+上面代码我们使用了不同的方式创建了`android` 和`robot`参数，最终输出是一致的：
 
 ```java
 void welcomeOverlords(final String android, final String robot) {
 }
 ```
 
-The extended `Builder` form is necessary when the parameter has annotations (such as `@Nullable`).
+`Builder`方式创建参数还是很有必要的，比如说需要给参数添加注解（例如：`@Nullable`）。
 
-### Fields
+### 属性
 
 Like parameters, fields can be created either with builders or by using convenient helper methods:
 
